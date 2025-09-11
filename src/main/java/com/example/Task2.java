@@ -43,7 +43,7 @@ public class Task2 {
                 String[] fieldValues = line.strip().split(" ");
                 users.add(new User(fieldValues[0], Integer.parseInt(fieldValues[1])));
             }
-        } catch (IOException e) {
+        } catch (IOException | NumberFormatException e) {
             System.out.println(e.getMessage());
         }
 

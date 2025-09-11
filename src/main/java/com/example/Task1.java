@@ -12,17 +12,14 @@ public class Task1 {
         // System.out.println("Working Directory = " + System.getProperty("user.dir"));
         // System.out.println("Put the file in this directory ^^^^^" );
 
-        String regex1 = "(\\(\\d{3}\\) \\d{3}-\\d{4})";
-        String regex2 = "(\\d{3}-\\d{3}-\\d{4})";
-        Pattern pattern1 = Pattern.compile(regex1);
-        Pattern pattern2 = Pattern.compile(regex2);
+        String regex = "(\\(\\d{3}\\) \\d{3}-\\d{4})|(\\d{3}-\\d{3}-\\d{4})";
+        Pattern pattern = Pattern.compile(regex);
 
         try (BufferedReader reader = new BufferedReader(new FileReader("file1.txt"))) {
             String line;
             while ((line = reader.readLine()) != null) {
-                Matcher matcher1 = pattern1.matcher(line);
-                Matcher matcher2 = pattern2.matcher(line);
-                if (matcher1.find() || matcher2.find()) {
+                Matcher matcher1 = pattern.matcher(line);
+                if (matcher1.find()) {
                     System.out.println(line);
                 }
             }

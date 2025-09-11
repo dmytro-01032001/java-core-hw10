@@ -3,9 +3,8 @@ package com.example;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 
 public class Task3 {
 
@@ -24,8 +23,10 @@ public class Task3 {
             System.out.println(e.getMessage());
         }
         // System.out.println(map);
-        String[] keys = map.keySet().toArray(new String[0]);
-        Arrays.sort(keys, (k1, k2) -> map.get(k2).compareTo(map.get(k1)));
+        List<String> keys = map.keySet()
+                                .stream()
+                                .sorted((k1, k2) -> map.get(k2).compareTo(map.get(k1)))
+                                .toList();
         for(String word:keys){
             System.out.println(String.format("%s %d", word, map.get(word)));
         }
